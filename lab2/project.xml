@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="0a34bc29-0698-4603-aaab-50ecc0528d33" activeEnvironment="Default" name="Lab 2" resourceRoot="" soapui-version="5.9.1" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:interface xsi:type="con:WsdlInterface" id="762b9b3a-86a0-4ed6-a7b3-f68e5ab23030" wsaVersion="NONE" name="TransactionWSDLBinding" type="wsdl" bindingName="{http://bank/TransactionWSDL}TransactionWSDLBinding" soapVersion="1_1" anonymous="optional" definition="file:./TransactionWSDL.wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache type="TEXT" rootPart="file:\C:\Users\vladi\Workspace\Лабы\lab_materials\Тестирование%20программных%20систем\2\TransactionWSDL.wsdl"><con:part><con:url>file:\C:\Users\vladi\Workspace\Лабы\lab_materials\Тестирование%20программных%20систем\2\TransactionWSDL.wsdl</con:url><con:content><![CDATA[<definitions name="TransactionWSDL" targetNamespace="http://bank/TransactionWSDL" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://bank/TransactionWSDL" xmlns:ns="http://bank/schema/WSCommonTypes" xmlns:plnk="http://docs.oasis-open.org/wsbpel/2.0/plnktype" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <types>
+    <xsd:schema targetNamespace="http://bank/TransactionWSDL">
+      <xsd:import namespace="http://bank/schema/WSCommonTypes" schemaLocation="WSCommonTypes.xsd"/>
+    </xsd:schema>
+  </types>
+  <message name="CheckAccountRequest">
+    <part name="CheckAccountRequest" element="ns:CheckAccountRequest"/>
+  </message>
+  <message name="CheckAccountResponse">
+    <part name="CheckAccountResponse" element="ns:CheckAccountResponse"/>
+  </message>
+  <message name="TransactRequest">
+    <part name="TransactRequest" element="ns:TransactRequest"/>
+  </message>
+  <message name="TransactResponse">
+    <part name="TransactResponse" element="ns:TransactResponse"/>
+  </message>
+  <message name="ErrorResponse">
+    <part name="ErrorResponse" element="ns:ErrorResponse"/>
+  </message>
+  <portType name="TransactionWSDLPortType">
+    <operation name="CheckAccount">
+      <input name="input1" message="tns:CheckAccountRequest"/>
+      <output name="output1" message="tns:CheckAccountResponse"/>
+      <fault name="fault1" message="tns:ErrorResponse"/>
+    </operation>
+    <operation name="Transact">
+      <input name="input2" message="tns:TransactRequest"/>
+      <output name="output2" message="tns:TransactResponse"/>
+      <fault name="fault2" message="tns:ErrorResponse"/>
+    </operation>
+  </portType>
+  <binding name="TransactionWSDLBinding" type="tns:TransactionWSDLPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="CheckAccount">
+      <soap:operation/>
+      <input name="input1">
+        <soap:body use="literal"/>
+      </input>
+      <output name="output1">
+        <soap:body use="literal"/>
+      </output>
+      <fault name="fault1">
+        <soap:fault name="fault1" use="literal"/>
+      </fault>
+    </operation>
+    <operation name="Transact">
+      <soap:operation/>
+      <input name="input2">
+        <soap:body use="literal"/>
+      </input>
+      <output name="output2">
+        <soap:body use="literal"/>
+      </output>
+      <fault name="fault2">
+        <soap:fault name="fault2" use="literal"/>
+      </fault>
+    </operation>
+  </binding>
+  <service name="TransactionWSDLService">
+    <port name="TransactionWSDLPort" binding="tns:TransactionWSDLBinding">
+      <soap:address location="http://localhost:/TransactionWSDLService/TransactionWSDLPort"/>
+    </port>
+  </service>
+  <plnk:partnerLinkType name="TransactionWSDL">
+    <plnk:role name="TransactionWSDLPortTypeRole" portType="tns:TransactionWSDLPortType"/>
+  </plnk:partnerLinkType>
+</definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part><con:part><con:url>file:\C:\Users\vladi\Workspace\Лабы\lab_materials\Тестирование%20программных%20систем\2\WSCommonTypes.xsd</con:url><con:content><![CDATA[<xsd:schema targetNamespace="http://bank/schema/WSCommonTypes" elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://bank/schema/WSCommonTypes">
+  <xsd:element name="CheckAccountRequest" type="tns:CheckAccountRequest"/>
+  <xsd:element name="CheckAccountResponse" type="tns:CheckAccountResponse"/>
+  <xsd:element name="TransactRequest" type="tns:TransactRequest"/>
+  <xsd:element name="TransactResponse" type="tns:TransactResponse"/>
+  <xsd:element name="ErrorResponse" type="tns:ErrorResponse"/>
+  <xsd:complexType name="CheckAccountRequest">
+    <xsd:sequence>
+      <xsd:element name="AccountNumber" type="xsd:string"/>
+      <xsd:element name="Name" type="xsd:string"/>
+      <xsd:element name="Surname" type="xsd:string"/>
+      <xsd:element name="Passport" type="xsd:string"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="CheckAccountResponse">
+    <xsd:sequence>
+      <xsd:element name="AccountNumber" type="xsd:string"/>
+      <xsd:element name="Status" type="xsd:string"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="TransactRequest">
+    <xsd:sequence>
+      <xsd:element name="AccountNumber" type="xsd:string"/>
+      <xsd:element name="Sum" type="xsd:decimal"/>
+      <xsd:element name="Target" type="xsd:string"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="TransactResponse">
+    <xsd:sequence>
+      <xsd:element name="TransactionId" type="xsd:string"/>
+      <xsd:element name="TransactionStatus" type="xsd:string"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="ErrorResponse">
+    <xsd:sequence>
+      <xsd:element name="ErrorCode" type="xsd:string"/>
+      <xsd:element name="ErrorString" type="xsd:string"/>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>]]></con:content><con:type>http://www.w3.org/2001/XMLSchema</con:type></con:part></con:definitionCache><con:endpoints><con:endpoint>http://Shelezyaka:8088/mockTransactionWSDLBinding</con:endpoint><con:endpoint>http://localhost:/TransactionWSDLService/TransactionWSDLPort</con:endpoint></con:endpoints><con:operation id="4fb47af1-f58d-4d7f-8e85-0c2b0268ef5b" isOneWay="false" action="" name="CheckAccount" bindingOperationName="CheckAccount" type="Request-Response" outputName="output1" inputName="input1" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="ee96f00d-adc4-46aa-be61-1953abae8730" name="CheckAccountClose"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://Shelezyaka:8088/mockTransactionWSDLBinding</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:wsc="http://bank/schema/WSCommonTypes">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <wsc:CheckAccountRequest>\r
+         <wsc:AccountNumber>100000</wsc:AccountNumber>\r
+         <wsc:Name>Владислав</wsc:Name>\r
+         <wsc:Surname>Пахомов</wsc:Surname>\r
+         <wsc:Passport>17 10 020202</wsc:Passport>\r
+      </wsc:CheckAccountRequest>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://bank/TransactionWSDL/TransactionWSDLPortType/input1"/><con:wsrmConfig version="1.2"/></con:call><con:call id="b7292ecd-5abd-4e95-b3c3-074f493602f7" name="CheckAccountBlocked"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://Shelezyaka:8088/mockTransactionWSDLBinding</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:wsc="http://bank/schema/WSCommonTypes">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <wsc:CheckAccountRequest>
+         <wsc:AccountNumber>100001</wsc:AccountNumber>
+         <wsc:Name>Владислав</wsc:Name>
+         <wsc:Surname>Пахомов</wsc:Surname>
+         <wsc:Passport>17 10 020202</wsc:Passport>
+      </wsc:CheckAccountRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://bank/TransactionWSDL/TransactionWSDLPortType/input1"/><con:wsrmConfig version="1.2"/></con:call><con:call id="56013f90-8588-441a-9551-6d927ae8a7d1" name="CheckAccountOpen"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://Shelezyaka:8088/mockTransactionWSDLBinding</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:wsc="http://bank/schema/WSCommonTypes">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <wsc:CheckAccountRequest>
+         <wsc:AccountNumber>100002</wsc:AccountNumber>
+         <wsc:Name>Владислав</wsc:Name>
+         <wsc:Surname>Пахомов</wsc:Surname>
+         <wsc:Passport>17 10 020202</wsc:Passport>
+      </wsc:CheckAccountRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://bank/TransactionWSDL/TransactionWSDLPortType/input1"/><con:wsrmConfig version="1.2"/></con:call><con:call id="2f11d825-9a05-42fa-98d5-f7a245f3fbb9" name="CheckAccountError"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://Shelezyaka:8088/mockTransactionWSDLBinding</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:wsc="http://bank/schema/WSCommonTypes">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <wsc:CheckAccountRequest>
+         <wsc:AccountNumber>100005</wsc:AccountNumber>
+         <wsc:Name>Владислав</wsc:Name>
+         <wsc:Surname>Пахомов</wsc:Surname>
+         <wsc:Passport>17 10 020202</wsc:Passport>
+      </wsc:CheckAccountRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://bank/TransactionWSDL/TransactionWSDLPortType/input1"/><con:wsrmConfig version="1.2"/></con:call></con:operation><con:operation id="3e466941-99b3-42f3-b0ab-f0698120ead9" isOneWay="false" action="" name="Transact" bindingOperationName="Transact" type="Request-Response" outputName="output2" inputName="input2" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="6129bb4b-67cf-429a-a5ae-1e5415229728" name="TransactError"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://Shelezyaka:8088/mockTransactionWSDLBinding</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:wsc="http://bank/schema/WSCommonTypes">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <wsc:TransactRequest>\r
+         <wsc:AccountNumber>555555</wsc:AccountNumber>\r
+         <wsc:Sum>10000</wsc:Sum>\r
+         <wsc:Target>CoolTarget</wsc:Target>\r
+      </wsc:TransactRequest>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://bank/TransactionWSDL/TransactionWSDLPortType/input2"/><con:wsrmConfig version="1.2"/></con:call><con:call id="440bf9f2-a90e-4b20-ac5d-18a8ece4a00e" name="TransactSuccess"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://Shelezyaka:8088/mockTransactionWSDLBinding</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:wsc="http://bank/schema/WSCommonTypes">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <wsc:TransactRequest>
+         <wsc:AccountNumber>100500</wsc:AccountNumber>
+         <wsc:Sum>10000</wsc:Sum>
+         <wsc:Target>CoolTarget</wsc:Target>
+      </wsc:TransactRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://bank/TransactionWSDL/TransactionWSDLPortType/input2"/><con:wsrmConfig version="1.2"/></con:call></con:operation></con:interface><con:mockService id="4a39d6eb-05d2-4f2b-a050-f29ae2eaf630" port="8088" path="/mockTransactionWSDLBinding" host="Shelezyaka" name="MockService 1" bindToHostOnly="false" docroot=""><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.mock.WsdlMockService@require-soap-action">false</con:setting></con:settings><con:properties/><con:mockOperation name="CheckAccount" id="cb63c792-38c3-4c47-bd07-e3f28d0549ef" interface="TransactionWSDLBinding" operation="CheckAccount"><con:settings/><con:defaultResponse>CheckAccountError</con:defaultResponse><con:dispatchStyle>SCRIPT</con:dispatchStyle><con:dispatchPath>//Определяем name space’s:
+def groovyUtils = new com.eviware.soapui.support.GroovyUtils(context);
+def holder = groovyUtils.getXmlHolder(mockRequest.getRequestContent());
+holder.declareNamespace("wsc", "http://bank/schema/WSCommonTypes");
+
+//Определяем переменную AccountNumber из входного сообщения:
+def accountNumber = holder.getNodeValue("//wsc:CheckAccountRequest/wsc:AccountNumber");
+def accountNumberStatuses = ["100000":"Close", "100001": "Blocked", "100002": "Open"];
+def accountNumberStatus = accountNumberStatuses[accountNumber]
+
+if (accountNumberStatus) {
+	context.AccountNumber = accountNumber;
+	context.Status = accountNumberStatus;
+	return "CheckAccountSuccess";
+}
+
+return "CheckAccountError";
+</con:dispatchPath><con:response name="CheckAccountSuccess" id="9570a196-e5b6-4fb0-b5c5-d32f7bb19722" httpResponseStatus="200" encoding="UTF-8"><con:settings/><con:responseContent><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:wsc="http://bank/schema/WSCommonTypes">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <wsc:CheckAccountResponse>
+         <wsc:AccountNumber>${AccountNumber}</wsc:AccountNumber>
+         <wsc:Status>${Status}</wsc:Status>
+      </wsc:CheckAccountResponse>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:responseContent><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://bank/TransactionWSDL/TransactionWSDLPortType/output1"/></con:response><con:response name="CheckAccountError" id="20abf604-4cf6-4519-92aa-18c247cef838" httpResponseStatus="200" encoding="UTF-8"><con:settings/><con:responseContent><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:wsc="http://bank/schema/WSCommonTypes">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <wsc:TransactResponse>
+         <wsc:ErrorCode>911</wsc:ErrorCode>
+         <wsc:ErrorString>Ошибка</wsc:ErrorString>
+      </wsc:TransactResponse>
+   </soapenv:Body>
+</soapenv:Envelope>
+]]></con:responseContent><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://bank/TransactionWSDL/TransactionWSDLPortType/output1"/></con:response><con:dispatchConfig/></con:mockOperation><con:mockOperation name="Transact" id="061c788d-ca60-4f1b-b4cc-2a97e235d1a9" interface="TransactionWSDLBinding" operation="Transact"><con:settings/><con:defaultResponse>TransactError</con:defaultResponse><con:dispatchStyle>SCRIPT</con:dispatchStyle><con:dispatchPath>//возвращает рандомное значение (для использования в ответе:         &lt;wsc:TransactionId>${TransactionId}&lt;/wsc:TransactionId>):
+context.TransactionId = Math.random()
+context.TransactionId = context.TransactionId.toString().substring(5,15)
+
+//Определяем name space’s:
+def groovyUtils = new com.eviware.soapui.support.GroovyUtils(context);
+def holder = groovyUtils.getXmlHolder(mockRequest.getRequestContent());
+holder.declareNamespace("wsc", "http://bank/schema/WSCommonTypes");
+
+//Определяем переменную AccountNumber из входного сообщения:
+def accountNumber = holder.getNodeValue("//wsc:TransactRequest/wsc:AccountNumber");
+
+//Определяем ответ, в зависимости от AccountNumber (Error и Success – названия ответов)
+if (accountNumber == "100500"){ 
+	  return "TransactSuccess";
+}
+if (accountNumber == "555555"){ 
+	return "TransactError";
+ }
+</con:dispatchPath><con:response name="TransactSuccess" id="4dbbca78-6303-450d-9b1c-201d8ce620af" httpResponseStatus="200" encoding="UTF-8"><con:settings/><con:responseContent><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:wsc="http://bank/schema/WSCommonTypes">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <wsc:TransactResponse>
+         <wsc:TransactionId>${TransactionId}</wsc:TransactionId>
+         <wsc:TransactionStatus>Success</wsc:TransactionStatus>
+      </wsc:TransactResponse>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:responseContent><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://bank/TransactionWSDL/TransactionWSDLPortType/output2"/></con:response><con:response name="TransactError" id="165674e8-0bd7-4469-80a5-1c3e1af72f55" httpResponseStatus="200" encoding="UTF-8"><con:settings/><con:responseContent><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:wsc="http://bank/schema/WSCommonTypes">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <wsc:TransactResponse>
+         <wsc:ErrorCode>911</wsc:ErrorCode>
+         <wsc:ErrorString>Ошибка</wsc:ErrorString>
+      </wsc:TransactResponse>
+   </soapenv:Body>
+</soapenv:Envelope>
+]]></con:responseContent><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://bank/TransactionWSDL/TransactionWSDLPortType/output2"/></con:response><con:dispatchConfig/></con:mockOperation></con:mockService><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/><con:sensitiveInformation/></con:soapui-project>
